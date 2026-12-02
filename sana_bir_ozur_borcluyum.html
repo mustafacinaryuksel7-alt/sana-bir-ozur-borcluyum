@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe5">
+  <title>Sana Bir Özür Borçluyum</title>
+  <style>
+    :root {
+      --paper: #fbf8f1;
+      --cream: #f2eadc;
+      --ink: #514538;
+      --muted: #8a7967;
+      --line: #e5d9c8;
+      --accent: #a47e62;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.85), transparent 42%),
+        linear-gradient(145deg, #f8f3e9, #eee4d5);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .page {
+      width: min(100% - 32px, 760px);
+      margin: 0 auto;
+      padding: 68px 0 48px;
+    }
+    .eyebrow {
+      text-align: center;
+      color: var(--muted);
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 12px;
+      text-align: center;
+      font-size: clamp(35px, 7vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+    .intro {
+      margin: 0 auto;
+      max-width: 440px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .envelope-wrap {
+      display: grid;
+      place-items: center;
+      margin: 52px auto 22px;
+      min-height: 205px;
+    }
+    .envelope {
+      position: relative;
+      width: min(300px, 82vw);
+      height: 176px;
+      border: 1px solid #d8c7b1;
+      border-radius: 4px;
+      background: #e8d9c5;
+      box-shadow: 0 18px 38px rgba(92, 68, 45, .12);
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      padding: 0;
+    }
+    .envelope:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 23px 42px rgba(92, 68, 45, .16);
+    }
+    .envelope:focus-visible, .open-button:focus-visible {
+      outline: 3px solid #a47e62;
+      outline-offset: 5px;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, transparent 49.5%, #d8c6ae 50%, transparent 50.7%),
+                  linear-gradient(215deg, transparent 49.5%, #ddcbb4 50%, transparent 50.7%);
+      border-radius: 4px;
+    }
+    .flap {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      height: 102px;
+      background: #efe3d2;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .7s ease;
+      border-top: 1px solid #d8c7b1;
+    }
+    .seal {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 76px;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fbf6ed;
+      background: #a77f65;
+      font-size: 17px;
+      box-shadow: 0 3px 8px rgba(70, 45, 27, .15);
+      transition: opacity .3s ease;
+    }
+    .envelope.open .flap { transform: rotateX(180deg); }
+    .envelope.open .seal { opacity: 0; }
+    .hint {
+      margin-top: 10px;
+      color: var(--muted);
+      font: 12px Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+    .letter {
+      display: none;
+      max-width: 620px;
+      margin: 38px auto 0;
+      padding: clamp(25px, 6vw, 48px);
+      background: rgba(255, 253, 248, .86);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 45px rgba(92, 68, 45, .07);
+      animation: rise .8s ease both;
+    }
+    .letter.visible { display: block; }
+    .letter-label {
+      margin: 0 0 25px;
+      color: var(--accent);
+      font: 11px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .letter h2 {
+      margin: 0 0 24px;
+      font-size: 30px;
+      font-weight: 400;
+    }
+    .letter p {
+      margin: 0 0 17px;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    .signature {
+      margin-top: 28px !important;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .closing {
+      margin: 48px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .closing span {
+      display: block;
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: 23px;
+    }
+    .footer {
+      margin: 64px 0 0 18px;
+      text-align: left;
+      color: #a69684;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .12em;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow">Küçük bir not</p>
+    <h1>Sana Bir Özür Borçluyum.</h1>
+    <p class="intro">Bunu birkaç cümleyle geçiştirmek istemedim.<br>İçimden geldiği gibi anlatmak istedim.</p>
+
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" type="button" aria-label="Mektubu aç">
+        <span class="flap"></span>
+        <span class="seal">✦</span>
+      </button>
+      <div class="hint" id="hint">MEKTUBU AÇMAK İÇİN ZARFA DOKUN</div>
+    </div>
+
+    <article class="letter" id="letter" aria-live="polite">
+      <p class="letter-label">İçtenlikle</p>
+      <h2>Öncelikle özür dilerim.</h2>
+      <p>Gördüğün şeylerin seni rahatsız ettiğini anlıyorum. Geçmişte beğendiğim içerikleri inkâr etmeye ya da önemsizmiş gibi göstermeye çalışmayacağım.</p>
+      <p>Bunları görünce benim hakkımda farklı düşünmüş olabilirsin. Buna kızmanı da yadırgamıyorum. Seni rahatsız eden şeyi savunmaya geçerek daha da büyütmek istemem.</p>
+      <p>Sadece şunu bilmeni isterim: O beğeniler, beni tanımanın tamamı değil. Bunu sözle kanıtlamaya çalışmak yerine, zaman içinde davranışlarımla göstermek isterim.</p>
+      <p>Senden hemen bir cevap ya da bu konuyu unutmanı beklemiyorum. Rahatsızlığını ciddiye alıyorum ve bunu bilmeni istedim.</p>
+      <p class="signature">Gerçekten özür dilerim.</p>
+    </article>
+
+    <div class="closing">
+      Acele etmen gerekmiyor.
+      <span>—</span>
+    </div>
+    <p class="footer">Mustafa Çınar YÜKSEL</p>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const hint = document.getElementById('hint');
+
+    envelope.addEventListener('click', () => {
+      const isOpen = envelope.classList.toggle('open');
+      if (isOpen) {
+        hint.textContent = 'BİRKAÇ SATIR, İÇTENLİKLE';
+        window.setTimeout(() => {
+          letter.classList.add('visible');
+          letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 420);
+      } else {
+        letter.classList.remove('visible');
+        hint.textContent = 'MEKTUBU AÇMAK İÇİN ZARFA DOKUN';
+      }
+    });
+  </script>
+</body>
+</html>
